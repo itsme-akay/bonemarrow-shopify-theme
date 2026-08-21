@@ -1,3 +1,38 @@
+<!-- BONEMARROW HEADER - UPDATED -->
+{%- style -%}
+  /* Bonemarrow Branding */
+  :root {
+    --bm-primary: #2D5016;
+    --bm-light: #4CAF50;
+    --bm-cream: #FEF9F3;
+  }
+
+  .bm-top-bar {
+    background-color: var(--bm-primary);
+    color: white;
+    text-align: center;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  header-inner .button-localization,
+  header-inner a,
+  .header-color {
+    color: var(--bm-primary) !important;
+  }
+
+  header-inner .search-popover-trigger {
+    color: var(--bm-primary) !important;
+  }
+{%- endstyle -%}
+
+<!-- TOP PROMOTIONAL BAR -->
+<div class="bm-top-bar">
+  🔥 TRUST NOTHING. VERIFY EVERYTHING. | 100% Lab Tested | FREE Shipping on Orders Above ₹500 | Same-Day Delivery Available
+</div>
+
 {%- liquid
   assign section_st = section.settings
   assign theme_st = settings
