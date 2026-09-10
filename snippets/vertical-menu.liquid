@@ -102,7 +102,7 @@
                           >
                             {% if link.links.size > 0 %}
                               <div class="menu-list flex-1 mt-1025-0-impo" style="--row-gap: 40px">
-                                {%- render 'horizontal-menu' | link: link | type: "mega" | column: block_st.promotion_menu_column | is_mega: true -%}
+                                {%- render 'horizontal-menu', link: link, type: "mega", column: block_st.promotion_menu_column, is_mega: true -%}
                               </div>
                             {% endif %}
                             {%- if block_st.promotion_image_1 != blank or block_st.promotion_image_2 != blank -%}
@@ -183,7 +183,7 @@
                                 class="menu-list menu-column-{{ block_st.collection_menu_column }}"
                                 style="--row-gap: 40px"
                               >
-                                {%- render 'submenu-list' | link: link -%}
+                                {%- render 'submenu-list', link: link -%}
                               </div>
                             {% endif %}
                             {%- if collection_count > 0 -%}
@@ -226,7 +226,7 @@
                                                   alt: banner_alt
                                               }}
                                             {%- else -%}
-                                              {% render 'placeholder-render' | type: "collection" %}
+                                              {% render 'placeholder-render', type: "collection" %}
                                             {%- endif -%}
                                             <div class="collection-information mt-15 text-left absolute d-flex flex-column inset-0 color-light px-15 pb-15 pb-sm-30 px-sm-30 pointer-none flex-end">
                                               <span class="no-underline h5 m-0 relative z-2">
@@ -256,7 +256,7 @@
                                 class="menu-list menu-column-{{ block_st.collection_menu_column }}"
                                 style="--row-gap: 40px"
                               >
-                                {%- render 'submenu-list' | link: link -%}
+                                {%- render 'submenu-list', link: link -%}
                               </div>
                             {% endif %}
                             {%- if product_count > 0 -%}
@@ -300,7 +300,7 @@
                       </back-menu>
                       <close-menu class="icon-x close-menu pointer"></close-menu>
                     </div>
-                    {%- render 'submenu-list' | link: link -%}
+                    {%- render 'submenu-list', link: link -%}
                   </div>
                 {%- endif -%}
               </li>
@@ -316,3 +316,27 @@
     </div>
   </div>
 </div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: '{%- render ''horizontal-menu'' | link: link | type: "mega" | column: block_st.promotion_menu_column
+    | is_mega: true -%}'
+  to: '{%- render ''horizontal-menu'', link: link, type: "mega", column: block_st.promotion_menu_column,
+    is_mega: true -%}'
+  position: 5170..5283
+- from: "{%- render 'submenu-list' | link: link -%}"
+  to: "{%- render 'submenu-list', link: link -%}"
+  position: 10427..10468
+- from: '{% render ''placeholder-render'' | type: "collection" %}'
+  to: '{% render ''placeholder-render'', type: "collection" %}'
+  position: 13385..13438
+- from: "{%- render 'submenu-list' | link: link -%}"
+  to: "{%- render 'submenu-list', link: link -%}"
+  position: 15280..15321
+- from: "{%- render 'submenu-list' | link: link -%}"
+  to: "{%- render 'submenu-list', link: link -%}"
+  position: 17544..17585
+{% endcomment %}
